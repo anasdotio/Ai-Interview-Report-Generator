@@ -1,13 +1,14 @@
 import axios from "axios";
+import API_URL from "../../../shared/api-url.js";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: `${API_URL}/api/auth`,
   withCredentials: true,
 });
 
 export async function register({ username, email, password }) {
   try {
-    const response = await api.post("/api/auth/register", {
+    const response = await api.post("/register", {
       username,
       email,
       password,
@@ -21,7 +22,7 @@ export async function register({ username, email, password }) {
 
 export async function login({ email, password }) {
   try {
-    const response = await api.post("/api/auth/login", {
+    const response = await api.post("/login", {
       email,
       password,
     });
@@ -34,7 +35,7 @@ export async function login({ email, password }) {
 
 export async function logout() {
   try {
-    const response = await api.get("/api/auth/logout");
+    const response = await api.get("/logout");
     return response.data;
   } catch (error) {
     console.error("Error logging out user:", error);
@@ -44,7 +45,7 @@ export async function logout() {
 
 export async function getMe() {
   try {
-    const response = await api.get("/api/auth/get-me");
+    const response = await api.get("/get-me");
     return response.data;
   } catch (error) {
     console.error("Error fetching user data:", error);

@@ -1,7 +1,8 @@
 import axios from "axios";
+import API_URL from "../../../shared/api-url.js";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000/api/interview",
+  baseURL: `${API_URL}/api/interview`,
   withCredentials: true,
 });
 
