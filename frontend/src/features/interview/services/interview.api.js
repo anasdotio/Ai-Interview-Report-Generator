@@ -33,3 +33,8 @@ export const getInterviewReports = async () => {
   const response = await api.get("/reports");
   return response.data.data;
 };
+
+export const deleteInterviewReport = async (interviewId) => {
+  const response = await api.delete(`/report/${interviewId}`);
+  return response.data;
+};

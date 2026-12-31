@@ -5,7 +5,16 @@ import { login, register, logout, getMe } from "../services/auth.api";
 export const useAuth = () => {
   const context = useContext(AuthContext);
 
-  const { user, setUser, loading, setLoading } = context;
+  const {
+    user,
+    setUser,
+    loading,
+    setLoading,
+    error,
+    setError,
+    isInitialized,
+    setIsInitialized,
+  } = context;
 
   const handleLogin = async ({ email, password }) => {
     setLoading(true);
@@ -38,33 +47,47 @@ export const useAuth = () => {
     try {
       await logout();
       setUser(null);
-      setLoading(false);
     } catch (err) {
+      setError(err);
+      throw err;
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const data = await getMe();
+  const checkAuth = async () => {
+    try {
+      const data = await getMe();
+      setUser(data.user);
+      setIsInitialized(false);
+    } catch (err) {
+      setUser(null);
+      setError(err);
+    } finally {
+      setIsInitialized(false);
+    }
+  };
 
-        if (!data && !loading) {
-          setUser(null);
-          setLoading(false);
-          return;
-        }
-        setUser(data.user);
-        setLoading(false);
-      } catch (err) {
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUser();
-  }, []);
+  //  useEffect(() => {
+  //    const fetchUser = async () => {
+  //      try {
+  //        const data = await getMe();
+  //
+  //        if (!data && !loading) {
+  //          setUser(null);
+  //          setLoading(false);
+  //          return;
+  //        }
+  //        setUser(data.user);
+  //        setLoading(false);
+  //      } catch (err) {
+  //      } finally {
+  //        setLoading(false);
+  //      }
+  //    };
+  //
+  //    fetchUser();
+  //  }, []);
 
   return {
     user,
@@ -72,5 +95,7 @@ export const useAuth = () => {
     handleLogin,
     handleRegister,
     handleLogout,
+    checkAuth,
+    isInitialized,
   };
 };

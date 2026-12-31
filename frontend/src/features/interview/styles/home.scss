@@ -64,6 +64,7 @@ $font-stack:
 .interview-card {
   width: 100%;
   max-width: 900px;
+  min-width: 0;
   background-color: $bg-card;
   border: 1px solid $border-color;
   border-radius: 1rem;
@@ -97,6 +98,7 @@ $font-stack:
 
 .panel {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -378,5 +380,239 @@ $font-stack:
     &:hover {
       color: $text-primary;
     }
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    justify-content: flex-start;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.7rem, 6vw, 2.25rem);
+  }
+
+  .interview-card__body {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .panel--left .panel__textarea {
+    min-height: 220px;
+  }
+
+  .panel-divider {
+    width: auto;
+    height: 1px;
+  }
+
+  .interview-card__footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .generate-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .page-footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-page {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .panel__header {
+    flex-wrap: wrap;
+  }
+
+  .interview-card__footer {
+    padding: 1rem;
+  }
+}
+
+.reports-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  color: $text-primary;
+  text-decoration: none;
+  border: 1px solid $border-color;
+  border-radius: 0.5rem;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+  }
+}
+
+.reports-page {
+  justify-content: flex-start;
+
+  .page-header {
+    width: 100%;
+  }
+}
+
+.profile-page {
+  justify-content: flex-start;
+
+  .page-header {
+    width: 100%;
+  }
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 1.5rem;
+  background-color: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 0.75rem;
+}
+
+.profile-field {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.4fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    color: $text-muted;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.profile-logout {
+  max-width: 220px;
+  margin-top: 0;
+}
+
+.recent-reports {
+  .reports-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+    list-style: none;
+  }
+
+  .report-row {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  > h2 {
+    font-size: 1.2rem;
+  }
+
+  .report-item {
+    min-width: 0;
+    min-height: 160px;
+    padding: 1.25rem;
+    color: $text-primary;
+    text-decoration: none;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+
+    &:hover {
+      border-color: $accent;
+      transform: translateY(-2px);
+    }
+
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      overflow-wrap: anywhere;
+    }
+
+    .report-match-score {
+      margin-top: auto;
+      color: $accent;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+}
+
+.report-delete-button {
+  padding: 0.45rem 0.75rem;
+  color: #ff8aa8;
+  background-color: transparent;
+  border: 1px solid rgba(255, 138, 168, 0.35);
+  border-radius: 0.4rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 138, 168, 0.1);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}
+
+.reports-state {
+  padding: 1.25rem;
+  color: $text-muted;
+  background-color: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 0.75rem;
+  line-height: 1.5;
+
+  &--error {
+    color: #ff8aa8;
   }
 }

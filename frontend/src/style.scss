@@ -8,6 +8,7 @@ html,
 body,
 #root {
   width: 100%;
+  min-height: 100%;
   background-color: #161616;
   color: whitesmoke;
   font-family:
@@ -22,4 +23,14 @@ body,
     "Open Sans",
     "Helvetica Neue",
     sans-serif;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
 }

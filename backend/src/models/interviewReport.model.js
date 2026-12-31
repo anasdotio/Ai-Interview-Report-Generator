@@ -106,36 +106,38 @@ const preparationPlanSchema = new mongoose.Schema(
   { _id: false },
 );
 
-const interviewReportSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: [true, "Title is required"],
+const interviewReportSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: [true, "Title is required"],
+    },
+    jobDescription: {
+      type: String,
+      required: [true, "Job description is required"],
+    },
+    resume: {
+      type: String,
+    },
+    selfDescription: {
+      type: String,
+    },
+    matchScore: {
+      type: Number,
+      min: 0,
+      max: 100,
+    },
+    technicalQuestions: [technicalQuestionSchema],
+    behavioralQuestions: [behavioralQuestionSchema],
+    skillGaps: [skillGapSchema],
+    preparationPlan: [preparationPlanSchema],
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: [true, "User reference is required"],
+    },
   },
-  jobDescription: {
-    type: String,
-    required: [true, "Job description is required"],
-  },
-  resume: {
-    type: String,
-  },
-  selfDescription: {
-    type: String,
-  },
-  matchScore: {
-    type: Number,
-    min: 0,
-    max: 100,
-  },
-  technicalQuestions: [technicalQuestionSchema],
-  behavioralQuestions: [behavioralQuestionSchema],
-  skillGaps: [skillGapSchema],
-  preparationPlan: [preparationPlanSchema],
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: [true, "User reference is required"],
-  },
-});
+);
 
 const InterviewReport = mongoose.model(
   "InterviewReport",

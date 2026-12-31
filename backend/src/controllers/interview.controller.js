@@ -39,6 +39,35 @@ async function getInterviewReportByIdController(req, res) {
     data: interviewReport,
   });
 }
+
+async function deleteInterviewReportController(req, res) {
+  const { interviewId } = req.params;
+
+  if (!interviewId) {
+    return res.status(400).json({
+      success: false,
+      message: "Interview ID is required",
+    });
+  }
+
+  const deletedReport = await InterviewReportModel.findOneAndDelete({
+    _id: interviewId,
+    user: req.user.id,
+  });
+
+  if (!deletedReport) {
+    return res.status(404).json({
+      success: false,
+      message: "Interview report not found",
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Interview report deleted successfully",
+  });
+}
+
 /**
  * @description Controller to handle interview report generation, expects resume file , self description and job description in the request body, returns the generated interview report
  * @access Private
@@ -48,11 +77,24 @@ async function getInterviewReportByIdController(req, res) {
  * @returns {Object} The generated interview report.
  */
 async function generateInterviewReportController(req, res) {
-  const resumeContext = await new pdfParse.PDFParse(
-    Uint8Array.from(req.file.buffer),
-  ).getText();
-
   const { selfDescription, jobDescription } = req.body;
+  if (!jobDescription?.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: "Job description is required",
+    });
+  }
+
+  if (!req.file && !selfDescription?.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: "Upload a resume or provide a self-description",
+    });
+  }
+
+  const resumeContext = req.file
+    ? await new pdfParse.PDFParse(Uint8Array.from(req.file.buffer)).getText()
+    : { text: "" };
 
   const interviewReportByAi = await generateInterviewReport({
     resume: resumeContext.text,
@@ -83,9 +125,9 @@ async function getInterviewReportsController(req, res) {
   const interviewReports = await InterviewReportModel.find({
     user: req.user.id,
   })
-    .sort({ createdAt: -1 })
+    .sort({ _id: -1 })
     .select(
-      "-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan -user -matchScore",
+      "-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan -user -createdAt -updatedAt",
     );
 
   if (!interviewReports) {
@@ -136,6 +178,7 @@ async function generateResumePdfController(req, res) {
 module.exports = {
   generateInterviewReportController,
   getInterviewReportByIdController,
+  deleteInterviewReportController,
   getInterviewReportsController,
   generateResumePdfController,
 };

@@ -9,7 +9,7 @@ main {
   .form-container {
     width: 100%;
     max-width: 400px;
-    padding: 2rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -41,6 +41,13 @@ main {
       &:focus {
         outline: none;
         border-color: #555;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        align-items: flex-start;
+        padding-top: 10vh;
       }
     }
   }

@@ -3,9 +3,9 @@ import { useAuth } from "../hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
 const Protected = ({ children }) => {
-  const { loading, user } = useAuth();
+  const { user, isInitialized } = useAuth();
 
-  if (loading) {
+  if (isInitialized) {
     return (
       <main>
         <h1>Loading...</h1>

@@ -34,6 +34,17 @@ interviewRouter.get(
 );
 
 /**
+ * @route DELETE /api/interview/report/:interviewId
+ * @description Deletes an interview report owned by the logged-in user.
+ * @access Private
+ */
+interviewRouter.delete(
+  "/report/:interviewId",
+  authMiddleware.authUser,
+  interviewController.deleteInterviewReportController,
+);
+
+/**
  * @route GET /api/interview/report
  * @description This route retrieves all interview reports associated with the logged-in user.
  * @access Private

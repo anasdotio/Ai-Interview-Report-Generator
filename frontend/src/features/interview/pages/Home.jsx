@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useInterview } from "../hooks/useInterview";
 import "../styles/home.scss";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 const Home = () => {
   const { loading, generateReport } = useInterview();
 
@@ -44,6 +44,12 @@ const Home = () => {
           Let our AI analyze the job requirements and your unique profile to
           build a winning strategy.
         </p>
+        <Link className="reports-link" to="/reports">
+          View all generated reports
+        </Link>
+        <Link className="reports-link" to="/profile">
+          My profile
+        </Link>
       </header>
 
       {/* Main Card */}

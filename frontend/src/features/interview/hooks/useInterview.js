@@ -1,7 +1,8 @@
-import { useContext, useEffect } from "react";
+import { useCallback, useContext } from "react";
 import {
   getInterviewReportById,
   getInterviewReports,
+  deleteInterviewReport,
   generateInterviewReport,
 } from "../services/interview.api";
 import { InterviewContext } from "../interview.context";
@@ -52,18 +53,23 @@ export const useInterview = () => {
     }
   };
 
-  const getReports = async () => {
+  const getReports = useCallback(async () => {
     setLoading(true);
 
     try {
       const response = await getInterviewReports();
       setReports(response);
       return response;
-    } catch (err) {
-      console.log(err);
     } finally {
       setLoading(false);
     }
+  }, [setLoading, setReports]);
+
+  const deleteReport = async (interviewId) => {
+    await deleteInterviewReport(interviewId);
+    setReports((currentReports) =>
+      currentReports.filter((item) => item._id !== interviewId),
+    );
   };
 
   return {
@@ -73,5 +79,6 @@ export const useInterview = () => {
     generateReport,
     getReportById,
     getReports,
+    deleteReport,
   };
 };
