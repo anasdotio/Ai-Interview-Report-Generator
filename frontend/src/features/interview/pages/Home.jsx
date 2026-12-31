@@ -20,8 +20,6 @@ const Home = () => {
       resumeFile,
     });
 
-    console.log(data);
-
     navigate(`/interview/${data._id}`);
   };
 

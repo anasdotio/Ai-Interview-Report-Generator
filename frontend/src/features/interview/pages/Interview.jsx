@@ -133,8 +133,6 @@ const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
   const { report, getReportById, loading } = useInterview();
 
-  console.log(report);
-
   const { interviewId } = useParams();
 
   useEffect(() => {

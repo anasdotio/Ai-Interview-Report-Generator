@@ -33,7 +33,7 @@ export const useInterview = () => {
       setReport(response.interviewReport);
       return response.interviewReport;
     } catch (err) {
-      console.log(err);
+      console.error("Failed to generate interview report:", err);
     } finally {
       setLoading(false);
     }
@@ -47,7 +47,7 @@ export const useInterview = () => {
       setReport(response);
       return response;
     } catch (err) {
-      console.log(err);
+      console.error("Failed to fetch interview report:", err);
     } finally {
       setLoading(false);
     }

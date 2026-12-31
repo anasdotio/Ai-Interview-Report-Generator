@@ -11,8 +11,6 @@ const app = express();
 
 const distPath = path.join(__dirname, "../public/dist"); // or ../frontend/build
 
-console.log("distPath", distPath);
-
 app.use(express.static(distPath));
 app.use(
   cors({
