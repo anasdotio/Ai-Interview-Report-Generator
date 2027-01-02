@@ -26,6 +26,11 @@ app.use(morgan("dev"));
 app.use("/api/auth", authRouter);
 app.use("/api/interview", interviewRouter);
 
+/* health check route */
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK", message: "Server is running" });
+});
+
 // 3. Fallback so client-side routes work on refresh
 app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(distPath, "index.html"));
